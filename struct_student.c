@@ -9,7 +9,17 @@ void sort(struct student *p,int n){
     //对成绩高低进行排序
     for(int i = 0;i < n-1;i++){
         for(int j = 0;j < n-i-1;j++){
-            if(((p+j)->score) < ((p+j+1)->score) || (((p+j)->score) == ((p+j+1)->score)&&(strcmp((p+j)->name,(p+j+1)->name) > 0))){
+            struct student *a = p + j;
+            struct student *b = p + j + 1;
+            {
+                /* data */
+            };
+            
+            {
+                /* data */
+            };
+            
+            if(((a)->score) < ((b)->score) || (((a)->score) == ((b)->score)&&(strcmp((a)->name,(b)->name) > 0))){
                 struct student temp = p[j];
                 p[j] = p[j+1];
                 p[j+1] = temp;
@@ -20,14 +30,11 @@ void sort(struct student *p,int n){
 }
 int main(void){
     int n;
-    scanf("%d",&n);
-    if(scanf("%d",&n) != 1&&n <= 0){
+    if(scanf("%d",&n) != 1||n <= 0){
         return 1;}
-    struct student *p = malloc(n*sizeof(struct student));
+    struct student *p = calloc((size_t)n, sizeof(struct student));
     if(p==NULL){return 1;}
     for(int i = 0; i < n;i++){
-        scanf("%31s",((p+i)->name));
-        scanf("%d",&((p+i)->score));
         if (scanf("%31s %d", (p + i)->name, &(p + i)->score) != 2){free(p);return 1;}
     }
     sort(p,n);
