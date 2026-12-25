@@ -11,13 +11,7 @@ void sort(struct student *p,int n){
         for(int j = 0;j < n-i-1;j++){
             struct student *a = p + j;
             struct student *b = p + j + 1;
-            {
-                /* data */
-            };
             
-            {
-                /* data */
-            };
             
             if(((a)->score) < ((b)->score) || (((a)->score) == ((b)->score)&&(strcmp((a)->name,(b)->name) > 0))){
                 struct student temp = p[j];
